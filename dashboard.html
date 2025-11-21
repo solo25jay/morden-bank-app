@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadDashboard()">
+
+<div class="topbar">
+    <h2>MyBank</h2>
+    <button onclick="toggleTheme()">🌙</button>
+</div>
+
+<div class="container">
+    <h3>Hello <span id="userName"></span> 👋</h3>
+
+    <!-- Balance Card -->
+    <div class="card card-balance">
+        <h3>Balance</h3>
+        <span id="balance">₦0</span>
+        <p id="cardNumber"></p>
+    </div>
+
+    <!-- Transaction Card -->
+    <div class="card">
+        <h3>Transactions</h3>
+        <input id="receiver" placeholder="Receiver username or AC#">
+        <input id="amount" type="number" placeholder="Amount">
+        <div style="display:flex; gap:10px; flex-wrap: wrap;">
+            <button onclick="sendMoney()">Send</button>
+            <button onclick="depositMoney()">Deposit</button>
+            <button onclick="withdrawMoney()">Withdraw</button>
+        </div>
+    </div>
+
+    <!-- Transaction History -->
+    <div class="card" id="history"></div>
+
+    <!-- Chart -->
+    <div class="card">
+        <h3>Balance Chart</h3>
+        <canvas id="transChart"></canvas>
+    </div>
+
+    <!-- PDF & Navigation -->
+    <div style="display:flex; gap:10px; margin-top:15px; flex-wrap: wrap;">
+        <button onclick="exportPDF()">Download Statement</button>
+        <button onclick="gotoProfile()">Profile</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

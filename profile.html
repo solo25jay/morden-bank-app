@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile - Modern Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadProfile()">
+
+<div class="topbar">
+    <h2>MyBank</h2>
+    <button onclick="toggleTheme()">🌙</button>
+</div>
+
+<div class="container">
+    <h2>Profile</h2>
+    <div class="card">
+        <p><strong>Username:</strong> <span id="profUsername"></span></p>
+        <p><strong>Account Number:</strong> <span id="profAccount"></span></p>
+        <p><strong>Balance:</strong> ₦<span id="profBalance"></span></p>
+        <p><strong>Role:</strong> <span id="profRole"></span></p>
+    </div>
+
+    <div class="card">
+        <h3>Change PIN</h3>
+        <input id="newPin" type="password" maxlength="4" placeholder="New 4-digit PIN">
+        <button onclick="changePin()">Update PIN</button>
+        <p id="pinMsg" style="color:green;"></p>
+    </div>
+
+    <button style="margin-top:20px;" onclick="logout()">Logout</button>
+    <button style="margin-top:10px;" onclick="gotoDashboard()">Back to Dashboard</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+function loadProfile(){
+    let username = localStorage.getItem("activeUser");
+    if(!username) return window.location.href="index.html";
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let me = users.find(u=>u.username===username);
+    if(!me) return window.location.href="index.html";
+
+    document.getElementById("profUsername").textContent = me.username;
+    document.getElementById("profAccount").textContent = me.accountNumber;
+    document.getElementById("profBalance").textContent = me.balance.toLocaleString();
+    document.getElementById("profRole").textContent = me.role;
+}
+
+function changePin(){
+    let newPin = document.getElementById("newPin").value.trim();
+    if(newPin.length!==4 || isNaN(newPin)) return alert("Enter valid 4-digit PIN");
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let me = users.find(u=>u.username===localStorage.getItem("activeUser"));
+    me.password = newPin;
+    localStorage.setItem("users", JSON.stringify(users));
+    document.getElementById("pinMsg").textContent = "PIN updated successfully!";
+}
+
+function gotoDashboard(){ window.location.href="dashboard.html"; }
+</script>
+
+</body>
+</html>
